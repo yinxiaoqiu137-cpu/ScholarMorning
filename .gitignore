@@ -1,0 +1,22 @@
+# 个人凭据与本地私有配置（严禁提交到公开仓库！）
+.env
+config.local.toml
+journals.local.toml
+research_interests.local.md
+
+# 运行时数据、日志与生成的日报
+data/
+outputs/
+logs/
+*.sqlite3
+*.log
+
+# Python 环境与缓存
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.DS_Store
+Thumbs.db

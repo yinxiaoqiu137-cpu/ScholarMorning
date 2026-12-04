@@ -1,0 +1,94 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# ScholarMorning（学者早报）· 社科综合 Q1 期刊范例清单（8 本示例）
+# 提示：建议复制本文件为 journals.local.toml 后替换为你自己学科的期刊清单，
+# journals.local.toml 已被 .gitignore 忽略，程序会优先读取它。
+# 新增期刊只需填写 name 和 issn_l（openalex_id 留空即可自动按 ISSN 解析）。
+# ═══════════════════════════════════════════════════════════════════════════
+
+[[journals]]
+name = "Nature Human Behaviour"
+issn_l = "2397-3374"
+issns = ["2397-3374"]
+openalex_id = "S2764866340"
+publisher = "Nature Portfolio"
+category = "跨学科行为与社会科学"
+quartile = "Q1"
+note = "跨学科社会与行为科学顶级旗舰刊"
+enabled = true
+
+[[journals]]
+name = "American Sociological Review"
+issn_l = "0003-1224"
+issns = ["0003-1224", "1939-8271"]
+openalex_id = "S157620343"
+publisher = "SAGE Publishing"
+category = "社会学"
+quartile = "Q1"
+note = "社会学领域旗舰期刊"
+enabled = true
+
+[[journals]]
+name = "American Economic Review"
+issn_l = "0002-8282"
+issns = ["0002-8282", "1944-7981"]
+openalex_id = "S23254222"
+publisher = "American Economic Association"
+category = "经济学"
+quartile = "Q1"
+note = "经济学领域旗舰期刊"
+enabled = true
+
+[[journals]]
+name = "American Political Science Review"
+issn_l = "0003-0554"
+issns = ["0003-0554", "1537-5943"]
+openalex_id = "S176007004"
+publisher = "Cambridge University Press"
+category = "政治学"
+quartile = "Q1"
+note = "政治学领域旗舰期刊"
+enabled = true
+
+[[journals]]
+name = "Psychological Science"
+issn_l = "0956-7976"
+issns = ["0956-7976", "1467-9280"]
+openalex_id = "S58854535"
+publisher = "SAGE Publishing"
+category = "心理学"
+quartile = "Q1"
+note = "心理学领域权威旗舰期刊"
+enabled = true
+
+[[journals]]
+name = "Journal of Communication"
+issn_l = "0021-9916"
+issns = ["0021-9916", "1460-2466"]
+openalex_id = "S107737141"
+publisher = "Oxford University Press"
+category = "传播学"
+quartile = "Q1"
+note = "传播学领域权威旗舰期刊"
+enabled = true
+
+[[journals]]
+name = "Review of Educational Research"
+issn_l = "0034-6543"
+issns = ["0034-6543", "1935-1046"]
+openalex_id = "S92895470"
+publisher = "SAGE Publishing"
+category = "教育学"
+quartile = "Q1"
+note = "教育学领域权威综述旗舰期刊"
+enabled = true
+
+[[journals]]
+name = "Social Science & Medicine"
+issn_l = "0277-9536"
+issns = ["0277-9536", "1873-5347"]
+openalex_id = "S106822843"
+publisher = "Elsevier"
+category = "社会科学与公共健康"
+quartile = "Q1"
+note = "社会科学与公共卫生交叉旗舰期刊"
+enabled = true

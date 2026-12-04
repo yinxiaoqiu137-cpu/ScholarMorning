@@ -1,0 +1,106 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# ScholarMorning（学者早报）· 公开默认配置模板
+# 提示：建议复制本文件为 config.local.toml 后再填入个人邮箱或专属端点，
+# config.local.toml 已被 .gitignore 忽略，程序会优先读取它。
+# ═══════════════════════════════════════════════════════════════════════════
+
+[fetch]
+# 默认拉取最近多少天发表/入库的论文（可用命令行 --days 7 或 --days 30 临时覆盖）
+days = 14
+# 每次最多拉取的论文总数上限
+max_papers = 300
+# 是否用免费的 Crossref API 为缺少摘要的论文自动补全摘要
+enrich_missing_abstracts = true
+# 每次最多通过 Crossref 补全多少篇缺失摘要
+max_crossref_enrich = 60
+# 仅保留正式论文与综述，过滤勘误/卷首语/书评等噪音
+article_types = ["article", "review"]
+# 可选代理地址，例如 "http://127.0.0.1:7897"；留空则自动跟随系统代理
+proxy_url = ""
+# 请求超时（秒）
+timeout_seconds = 30
+
+[llm]
+# 模型预设：
+#   "qwen"              通义千问 / 阿里云百炼（在 .env 中填写 DASHSCOPE_API_KEY）
+#   "deepseek"          DeepSeek（在 .env 中填写 DEEPSEEK_API_KEY）
+#   "openai_compatible" 任意 OpenAI 兼容接口（修改下方 openai_compatible 段即可）
+preset = "qwen"
+# 每次请求批量评级的论文数量（建议 5 ~ 6，避免单批过长遗漏论文）
+batch_size = 6
+# 并发请求数（如果遇到接口限流可改为 1 或 2）
+max_workers = 3
+# 单次 API 超时（秒）
+timeout_seconds = 90
+# 发送给模型的摘要最大字符数
+abstract_max_chars = 2400
+# 哪些相关度级别的论文自动生成「结构化文献汇报 + 完整中文摘要逐句译文」
+deep_brief_levels = ["high", "medium"]
+# 当公开数据库均暂缺某篇高/中相关论文摘要时，是否允许通义千问开启联网搜索（enable_search）检索原文摘要
+enable_search_fallback = true
+
+[llm.qwen]
+# 阿里云百炼 OpenAI 兼容端点（北京地域通用地址；如使用业务空间专属域名可在 config.local.toml 中替换）
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+# 推荐：qwen3.7-flash / qwen-plus / qwen-turbo
+model = "qwen3.7-flash"
+api_key_env = "DASHSCOPE_API_KEY"
+# 非流式批量 JSON 评级时关闭深度思考，速度更快、费用更低
+extra_body = { enable_thinking = false }
+
+[llm.deepseek]
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-chat"
+api_key_env = "DEEPSEEK_API_KEY"
+
+[llm.openai_compatible]
+base_url = "https://api.openai.com/v1"
+model = "gpt-4o-mini"
+api_key_env = "OPENAI_API_KEY"
+
+[digest]
+# 默认 HTML 阅读版式（生成后也可在网页右上角/底部一键切换并自动记忆）：
+#   "fresh"     清新（默认）
+#   "editorial" 期刊
+#   "swiss"     极简
+#   "calm"      宁静
+#   "night"     夜读
+theme = "fresh"
+# 日报保存目录
+output_dir = "outputs"
+# 是否同时输出一份 Markdown 备份
+also_write_markdown = false
+# 每次生成日报时同步更新固定文件名 outputs/latest.html（方便放浏览器书签）
+write_latest_copy = true
+# 论文去重记录保留天数（近 N 天正式运行已看过的论文自动跳过）
+seen_retention_days = 60
+# AI 评级缓存保留天数（重跑或调试时自动复用，不重复花钱）
+cache_ttl_days = 14
+
+[email]
+# 是否在正式运行完成后自动发送日报邮件（配好发件人与 .env 的 SMTP_PASSWORD 后改为 true）
+enabled = false
+# 常用 SMTP 服务器示例：
+#   163 邮箱：smtp.163.com (端口 465, use_ssl = true)
+#   QQ 邮箱 ：smtp.qq.com  (端口 465, use_ssl = true)
+smtp_host = "smtp.163.com"
+smtp_port = 465
+use_ssl = true
+# 请在 config.local.toml 中替换为你的实际邮箱
+from_addr = "your_email@163.com"
+to_addrs = ["your_email@163.com"]
+sender_name = "ScholarMorning 学者早报"
+# 在 .env 中配置的邮箱「SMTP 客户端授权密码」环境变量名
+password_env = "SMTP_PASSWORD"
+# 是否附带完整离线交互版 HTML 日报作为附件
+attach_html = true
+# 仅在有新论文时才发送邮件，避免空日报打扰
+only_send_when_new_papers = true
+# 邮件正文中最多展示多少篇中相关论文（全部内容都在附件 HTML 中）
+max_medium_in_body = 8
+
+[paths]
+journals_file = "journals.toml"
+interests_file = "research_interests.md"
+database_file = "data/digest.sqlite3"
+log_file = "logs/run.log"
